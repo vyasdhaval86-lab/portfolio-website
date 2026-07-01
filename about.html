@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - KADX</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav container">
+        <a href="index.html" class="logo" aria-label="KADX home">
+          <span class="logo-mark">K</span>
+          <span class="logo-text">KADX</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </nav>
+      <div class="container" style="padding: 2rem 0 4rem;">
+        <p class="eyebrow">About Us</p>
+        <h1>We help businesses move forward with clarity and confidence.</h1>
+        <p class="hero-text">KADX is a consultancy and services partner focused on practical support, dependable execution, and measurable outcomes for clients across growing organizations.</p>
+      </div>
+    </header>
+    <main class="container" style="padding-bottom: 4rem;">
+      <section class="section container content-section">
+        <h2>Our approach</h2>
+        <p class="section-text">We combine strategic guidance, hands-on support, and a service-oriented mindset to help teams solve real challenges with confidence and speed.</p>
+      </section>
+      <section class="section container content-section">
+        <h2>Why clients trust KADX</h2>
+        <ul>
+          <li>Clear communication and practical recommendations</li>
+          <li>Flexible support tailored to your goals</li>
+          <li>Reliable delivery focused on long-term value</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-content">
+        <p>© <span id="year"></span> KADX - Consultancy & Services.</p>
+      </div>
+    </footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KADX - Consultancy & Services</title>
+    <meta
+      name="description"
+      content="KADX - Consultancy & Services provides practical support, strategic guidance, and dependable service solutions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <button type="button" id="toggleEditor" class="editor-toggle">Edit Website</button>
+
+    <aside id="editorPanel" class="editor-panel" aria-label="Website editor panel">
+      <div class="editor-panel-header">
+        <h3>Website Editor</h3>
+        <button type="button" id="closeEditor" class="editor-close">×</button>
+      </div>
+      <p class="editor-help">Edit text directly, change the theme, upload a logo, or export the edited page.</p>
+
+      <label class="editor-field">
+        <span>Choose content</span>
+        <select id="editableSelect"></select>
+      </label>
+
+      <label class="editor-field">
+        <span>Text editor</span>
+        <div class="editor-toolbar">
+          <button type="button" data-command="bold"><strong>B</strong></button>
+          <button type="button" data-command="italic"><em>I</em></button>
+          <button type="button" data-command="underline"><u>U</u></button>
+          <button type="button" data-command="insertUnorderedList">•</button>
+          <button type="button" data-command="createLink">🔗</button>
+          <input type="range" id="fontSizeSlider" min="12" max="36" value="16" />
+          <span id="fontSizeValue" class="font-size-value">16px</span>
+        </div>
+        <div id="editableText" class="rich-editor" contenteditable="true"></div>
+      </label>
+
+      <div class="editor-actions">
+        <button type="button" id="applyText" class="btn btn-primary">Apply</button>
+        <button type="button" id="resetContent" class="btn btn-secondary">Reset</button>
+      </div>
+
+      <div class="editor-section">
+        <h4>Branding</h4>
+        <label class="editor-field">
+          <span>Upload logo</span>
+          <input type="file" id="logoUpload" accept="image/*" />
+        </label>
+      </div>
+
+      <div class="editor-section">
+        <h4>Page Manager</h4>
+        <label class="editor-field">
+          <span>Page title</span>
+          <input type="text" id="pageTitleInput" placeholder="New page" />
+        </label>
+        <label class="editor-field">
+          <span>Parent page</span>
+          <select id="pageParentSelect"></select>
+        </label>
+        <label class="editor-field">
+          <span>Icon</span>
+          <input type="text" id="pageIconInput" placeholder="📄" />
+        </label>
+        <div class="editor-actions">
+          <button type="button" id="createPage" class="btn btn-primary">Create Page</button>
+          <button type="button" id="deletePage" class="btn btn-secondary">Delete Selected</button>
+        </div>
+        <div id="pageManagerList" class="page-manager-list"></div>
+      </div>
+
+      <div class="editor-section">
+        <h4>Theme colors</h4>
+        <label class="editor-field">
+          <span>Primary accent</span>
+          <input type="color" id="themePrimary" value="#2563eb" />
+        </label>
+        <label class="editor-field">
+          <span>Secondary accent</span>
+          <input type="color" id="themeSecondary" value="#7c3aed" />
+        </label>
+        <label class="editor-field">
+          <span>Background</span>
+          <input type="color" id="themeBackground" value="#f8fafc" />
+        </label>
+      </div>
+
+      <div class="editor-section">
+        <h4>Typography</h4>
+        <label class="editor-field">
+          <span>Font family</span>
+          <select id="fontSelector">
+            <option value="Inter, sans-serif">Inter</option>
+            <option value="Poppins, sans-serif">Poppins</option>
+            <option value="Montserrat, sans-serif">Montserrat</option>
+            <option value="'Playfair Display', serif">Playfair Display</option>
+            <option value="Segoe UI, sans-serif">Segoe UI</option>
+            <option value="Georgia, serif">Georgia</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="editor-actions">
+        <button type="button" id="applyTheme" class="btn btn-primary">Apply Theme</button>
+        <button type="button" id="exportSite" class="btn btn-secondary">Export HTML</button>
+        <button type="button" id="publishSite" class="btn btn-secondary">Publish</button>
+      </div>
+    </aside>
+
+    <header class="hero">
+      <nav class="nav container">
+        <a href="#home" class="logo" aria-label="KADX home">
+          <span class="logo-mark" id="logoMark">K</span>
+          <img id="logoImage" class="logo-image" alt="KADX logo" />
+          <span class="logo-text" data-editable="true" data-key="logoText" data-label="Brand name">KADX</span>
+        </a>
+        <div class="nav-links" id="siteNavLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="#contact">Contact</a>
+          <a href="admin-login.html?redirect=index.html">Admin Login</a>
+        </div>
+      </nav>
+
+      <div class="hero-content container" id="home">
+        <div>
+          <p class="eyebrow">Consultancy • Services • Solutions</p>
+          <h1 data-editable="true" data-key="heroTitle" data-label="Hero heading">Practical support for your next milestone.</h1>
+          <p class="hero-text" data-editable="true" data-key="heroText" data-label="Hero text">
+            KADX - Consultancy & Services helps businesses move forward with clear guidance,
+            dependable delivery, and solutions tailored to real-world needs.
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Explore Services</a>
+            <a href="#contact" class="btn btn-secondary">Contact Us</a>
+          </div>
+        </div>
+        <div class="hero-media" id="heroDropZone" aria-label="Drop an image here">
+          <img id="heroImage" class="hero-image" alt="Custom hero illustration" />
+          <p class="drop-hint">Drop an image here to place it on the page</p>
+        </div>
+        <div class="hero-card">
+          <h3 data-editable="true" data-key="heroCardTitle" data-label="Hero card title">Why clients choose KADX</h3>
+          <ul>
+            <li>Trusted consultancy support</li>
+            <li>Flexible service delivery</li>
+            <li>Focused on measurable outcomes</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="contentSections">
+      <section id="about" class="section container content-section" draggable="true" data-section-id="about">
+        <div class="section-heading">
+          <p class="eyebrow">About KADX</p>
+          <h2 data-editable="true" data-key="aboutHeading" data-label="About heading">Supporting organizations with clarity and confidence.</h2>
+        </div>
+        <p class="section-text" data-editable="true" data-key="aboutText" data-label="About text">
+          KADX - Consultancy & Services brings together practical expertise and responsive support
+          to help clients solve challenges, improve operations, and move forward with confidence.
+        </p>
+      </section>
+
+      <section id="services" class="section section-alt content-section" draggable="true" data-section-id="services">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Services</p>
+            <h2 data-editable="true" data-key="servicesHeading" data-label="Services heading">Tailored support for evolving business needs.</h2>
+          </div>
+          <div class="projects-grid">
+            <article class="project-card">
+              <h3>Strategic Consulting</h3>
+              <p>Actionable insights and advisory support aligned with business goals.</p>
+            </article>
+            <article class="project-card">
+              <h3>Operational Support</h3>
+              <p>Reliable assistance to keep day-to-day operations efficient and organized.</p>
+            </article>
+            <article class="project-card">
+              <h3>Service Delivery</h3>
+              <p>Professional service solutions designed around client requirements and outcomes.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section container content-section" draggable="true" data-section-id="contact">
+        <div class="section-heading">
+          <p class="eyebrow">Contact Us</p>
+          <h2 data-editable="true" data-key="contactHeading" data-label="Contact heading">Let’s discuss how we can support your goals.</h2>
+        </div>
+        <p class="section-text" data-editable="true" data-key="contactText" data-label="Contact text">
+          Reach out to KADX - Consultancy & Services for inquiries, consultations, or service requests.
+        </p>
+
+        <div class="contact-layout">
+          <div class="contact-card">
+            <h3>Get in touch</h3>
+            <p><strong>Email:</strong> <a href="mailto:info@kadx.in">info@kadx.in</a></p>
+            <p>We typically respond within one business day.</p>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Your name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Phone
+              <input type="tel" name="phone" placeholder="Your phone number" />
+            </label>
+            <label>
+              Subject
+              <input type="text" name="subject" placeholder="How can we help?" required />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows="5" placeholder="Tell us a bit about your requirement" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <p>© <span id="year"></span> <span data-editable="true" data-key="footerText" data-label="Footer text">KADX - Consultancy & Services. All rights reserved.</span></p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
